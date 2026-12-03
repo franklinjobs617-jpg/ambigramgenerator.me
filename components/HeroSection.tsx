@@ -2,7 +2,8 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import AdventCalendarBanner from "@/components/AdventCalendarBanner";
 import { Box, PenTool, PlayCircle, Wand2, Zap, Sparkles } from "lucide-react";
 
 interface HeroSectionProps {
@@ -11,6 +12,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onGenerate }: HeroSectionProps) {
     const t = useTranslations("HomePage.HeroSection");
+    const locale = useLocale();
 
     const [wordA, setWordA] = useState("");
     const [wordB, setWordB] = useState("");
@@ -73,6 +75,7 @@ export default function HeroSection({ onGenerate }: HeroSectionProps) {
             <div className="absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-purple-100/40 blur-[80px] -z-10" />
 
             <div className="mx-auto w-full max-w-7xl">
+                {locale === "en" && <AdventCalendarBanner />}
                 <div className="grid items-center gap-8 lg:grid-cols-[1fr_480px] xl:grid-cols-[1fr_540px] lg:gap-12 xl:gap-16">
                     {/* ===== Left: Content ===== */}
                     <div className="space-y-6 text-center lg:text-left">
